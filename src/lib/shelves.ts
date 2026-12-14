@@ -44,7 +44,7 @@ export const projects: CdInfo[] = [
 		],
 		note: {
 			heading: 'Placeholder heading',
-			text: 'Still making this website so give me sometime to figure out everything!'
+			text: 'Still making this website so give me some time to figure out everything!'
 		},
 		builtWith: 'SvelteKit, TypeScript, Tailwind',
 		link: { text: 'Read the code', href: 'https://github.com/aybery/aybery.github.io' }
