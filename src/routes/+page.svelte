@@ -1,18 +1,22 @@
 <script lang="ts">
 	import CopyEmail from '$lib/components/CopyEmail.svelte';
+	import Experience from '$lib/components/Experience.svelte';
 	import Shelf from '$lib/components/Shelf.svelte';
-	import { music, projects } from '$lib/shelves';
+	import { offTheClock, projects } from '$lib/shelves';
 </script>
 
 <main>
 	<header class="column">
 		<h1>Louis Abery</h1>
 		<div>
-			<p>
-				I write software and make music. This is my shelf :)
+			<p>I write software and make music.</p>
+			<p class="looking">
+				Computer Science and Music Production graduate, looking for a graduate or junior role.
+				Currently based near London. Available now.
 			</p>
 			<nav>
 				<a href="#projects">Projects</a>
+				<a href="#experience">Experience</a>
 				<a href="https://github.com/aybery">GitHub</a>
 				<a href="#contact">Contact</a>
 			</nav>
@@ -25,16 +29,19 @@
 		lead="Press a CD to open it, then press the disc to give it a spin."
 		cds={projects}
 	/>
+
+	<Experience />
+
 	<Shelf
-		id="music"
-		heading="Music"
-		lead="Some music stuff here!"
-		cds={music}
+		id="off-the-clock"
+		heading="Off the clock"
+		lead="What I do when I'm not at a computer, and sometimes when I am."
+		cds={offTheClock}
 	/>
 
 	<section id="contact" class="column">
 		<h2>Say hello</h2>
-		<p>About a job, a project or a CD I should own.</p>
+		<p>About a job, a project or a CD I should own. Email me or connect on Linkedin.</p>
 		<CopyEmail email="louis@abery.com" />
 	</section>
 </main>
@@ -62,6 +69,13 @@
 		max-width: 36ch;
 		font-size: clamp(19px, 2vw, 23px);
 		line-height: 1.42;
+	}
+
+	header .looking {
+		max-width: 46ch;
+		margin-top: 12px;
+		color: var(--soft);
+		font-size: 17px;
 	}
 
 	nav {
@@ -98,6 +112,10 @@
 		h1 {
 			font-size: 15.4vw;
 			white-space: nowrap;
+		}
+
+		nav {
+			column-gap: 18px;
 		}
 	}
 </style>

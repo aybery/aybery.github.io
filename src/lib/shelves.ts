@@ -1,10 +1,22 @@
 // Everything written on the CDs lives here. Edit this file to change the words.
 
-export type Sleeve = 'groove' | 'spines' | 'pace' | 'java' | 'wave' | 'strings' | 'album';
+// One name for each file in src/lib/sleeves. Add a file, then add its name here.
+export type Sleeve =
+	| 'river'
+	| 'frames'
+	| 'neuron'
+	| 'rack'
+	| 'groove'
+	| 'spines'
+	| 'knobs'
+	| 'pace'
+	| 'mast'
+	| 'strings'
+	| 'wave';
 
 export interface Track {
 	name: string;
-	/** Leave this out for tracks that are not tasks, such as songs to listen for. */
+	/** Leave this out for tracks that are not tasks, such as races already run. */
 	done?: boolean;
 }
 
@@ -13,7 +25,7 @@ export interface CdInfo {
 	title: string;
 	status: string;
 	description: string;
-	/** Which drawing in Sleeve.svelte goes on the front. */
+	/** Which picture goes on the front: the name of a file in src/lib/sleeves. */
 	sleeve: Sleeve;
 	/** The small line under the title on the sleeve. */
 	byline: string;
@@ -30,102 +42,151 @@ export interface CdInfo {
 export const projects: CdInfo[] = [
 	{
 		title: 'This website',
-		status: 'In progress',
+		status: 'Live, in development',
 		description: 'My portfolio, designed and built while I learn Svelte.',
 		sleeve: 'groove',
 		byline: 'Louis Abery',
-		colour: '#7c2f2b',
-		ink: '#f3e6d3',
+		colour: '#4f6b52',
+		ink: '#f0ead9',
 		tracksHeading: 'Tracklist',
 		tracks: [
-			{ name: 'Pages and navigation', done: true },
-			{ name: 'Automatic deployment', done: true },
-			{ name: 'CD shelf', done: false }
+			{
+				name: 'Pages and navigation',
+				done: true
+			},
+			{
+				name: 'Automatic deployment',
+				done: true
+			},
+			{
+				name: 'CD shelf',
+				done: true
+			},
+			{
+				name: 'Experience section',
+				done: true
+			}
 		],
-		note: {
-			heading: 'Placeholder heading',
-			text: 'Still making this website so give me some time to figure out everything!'
-		},
 		builtWith: 'SvelteKit, TypeScript, Tailwind',
-		link: { text: 'Read the code', href: 'https://github.com/aybery/aybery.github.io' }
+		link: {
+			text: 'See the code',
+			href: 'https://github.com/aybery/aybery.github.io'
+		}
 	},
 	{
-		title: 'CD collection',
-		status: 'Up next',
-		description: 'An app to search, sort and explore my CDs. It will fill the music shelf below.',
-		sleeve: 'spines',
-		byline: 'Louis Abery',
+		title: 'Framework test',
+		status: 'Finished · Final year dissertation',
+		description:
+			'A side by side comparison of three JavaScript frameworks: Next.js, SvelteKit and Nuxt.',
+		sleeve: 'frames',
+		byline: 'Keele University',
 		colour: '#ddd3bd',
 		ink: '#2a2620',
 		tracksHeading: 'Tracklist',
 		tracks: [
-			{ name: 'Import from Discogs', done: false },
-			{ name: 'Search and sort', done: false },
-			{ name: 'Barcode scanning', done: false },
-			{ name: 'What the collection says about me', done: false }
+			{
+				name: 'Compared the three frameworks'
+			},
+			{
+				name: 'Packaged each app with Docker'
+			},
+			{
+				name: 'Automated the deployments'
+			},
+			{
+				name: 'Released them to Google Cloud at the same time'
+			}
 		],
-		note: {
-			heading: 'The problem to solve',
-			text: 'How to turn a shelf of plastic into clean data without typing it all in.'
-		},
-		builtWith: 'To be decided'
+		builtWith: 'Next.js, SvelteKit, Nuxt, Docker, GitHub Actions, Google Cloud Run'
 	},
 	{
-		title: 'Training log',
-		status: 'Planned',
-		description: 'Swim, bike, run, gym and food in one place.',
-		sleeve: 'pace',
-		byline: 'Louis Abery',
+		title: 'Perceptron',
+		status: 'Finished · Colorado State',
+		description:
+			'A small neural network that learns to sort images into categories, written from scratch.',
+		sleeve: 'neuron',
+		byline: 'Colorado State',
 		colour: '#3d5a63',
 		ink: '#e9e6dc',
 		tracksHeading: 'Tracklist',
 		tracks: [
-			{ name: 'Log a session', done: false },
-			{ name: 'Weekly totals', done: false },
-			{ name: 'Progress over time', done: false }
+			{
+				name: 'Built the network from scratch'
+			},
+			{
+				name: 'Loaded and processed image sets'
+			},
+			{
+				name: 'Improved its accuracy over the project'
+			}
 		],
-		builtWith: 'To be decided'
+		builtWith: 'Java'
 	},
 	{
-		// TODO Louis: fill this in with a real project, or delete it before shipping.
-		title: 'Java project',
-		status: 'Placeholder',
-		description: 'Details to come.',
-		sleeve: 'java',
+		title: 'Homelab',
+		status: 'Running at home',
+		description: 'My own small cluster of HP EliteDesk mini PCs.',
+		sleeve: 'rack',
 		byline: 'Louis Abery',
 		colour: '#1f201d',
 		ink: '#d9d3c4',
 		tracksHeading: 'Tracklist',
 		tracks: [
-			{ name: 'What it does', done: false },
-			{ name: 'The hardest part', done: false },
-			{ name: 'The result', done: false }
+			{
+				name: 'Chose and set up the hardware'
+			},
+			{
+				name: 'Configured the local network'
+			}
 		],
-		builtWith: 'Java'
+		builtWith: 'HP EliteDesk mini PCs'
+	},
+	{
+		title: 'CD collection',
+		status: 'Up next',
+		description: 'An app to search, sort and explore my 500+ CDs.',
+		sleeve: 'spines',
+		byline: 'Louis Abery',
+		colour: '#b58a45',
+		ink: '#211a10',
+		tracksHeading: 'Tracklist',
+		tracks: [
+			{
+				name: 'Import from Discogs',
+				done: false
+			},
+			{
+				name: 'Search and sort',
+				done: false
+			},
+			{
+				name: 'Barcode scanning',
+				done: false
+			}
+		],
+		builtWith: 'To be decided'
+	},
+	{
+		title: 'Audio plugins',
+		status: 'Learning',
+		description:
+			'Learning C++ and audio programming so I can make my own plugins for music software.',
+		sleeve: 'knobs',
+		byline: 'Louis Abery',
+		colour: '#4a3a4c',
+		ink: '#efe4d8',
+		tracksHeading: 'Tracklist',
+		tracks: [
+			{
+				name: 'Finish the first one',
+				done: false
+			}
+		],
+		builtWith: 'C++, JUCE'
 	}
 ];
 
-// TODO Louis: swap these for five real favourites, or delete them before shipping.
-const albumColours = [
-	{ colour: '#e3ddcf', ink: '#26241f' },
-	{ colour: '#22302c', ink: '#dfe2d6' },
-	{ colour: '#8d8f86', ink: '#1c1d1a' },
-	{ colour: '#5f2f33', ink: '#f0e0d4' },
-	{ colour: '#191a1c', ink: '#d8d4ca' }
-];
-
-const favouriteAlbums: CdInfo[] = albumColours.map((colours, i) => ({
-	...colours,
-	title: `Album ${i + 1}`,
-	status: 'Placeholder for a favourite album',
-	description: 'Why this one matters to me, to come.',
-	sleeve: 'album',
-	byline: 'Artist',
-	tracksHeading: 'Listen for',
-	tracks: [{ name: 'First track to play' }, { name: 'Best bit of production' }]
-}));
-
-export const music: CdInfo[] = [
+export const offTheClock: CdInfo[] = [
 	{
 		title: 'Remixes',
 		status: 'Nothing finished yet',
@@ -137,20 +198,83 @@ export const music: CdInfo[] = [
 		ink: '#211a10',
 		tracksHeading: 'Tracklist',
 		tracks: [
-			{ name: 'Finish one', done: false },
-			{ name: 'Put it here', done: false }
+			{
+				name: 'Finish one',
+				done: false
+			},
+			{
+				name: 'Put it here',
+				done: false
+			}
 		]
 	},
 	{
 		title: 'Guitar',
-		status: 'Nothing recorded yet',
+		status: 'Always practising',
 		description: 'I play guitar. Recordings will go on this disc.',
 		sleeve: 'strings',
 		byline: 'Unreleased',
 		colour: '#4a3a4c',
 		ink: '#efe4d8',
 		tracksHeading: 'Tracklist',
-		tracks: [{ name: 'Record something', done: false }]
+		tracks: [
+			{
+				name: 'Record something',
+				done: false
+			}
+		]
 	},
-	...favouriteAlbums
+	{
+		title: 'Triathlon',
+		status: 'Swim, bike, run',
+		description:
+			'I raced triathlons across the USA during my year abroad, and I run long distances too.',
+		sleeve: 'pace',
+		byline: 'Swim, bike, run',
+		colour: '#3d5a63',
+		ink: '#e9e6dc',
+		tracksHeading: 'Finish lines',
+		tracks: [
+			{
+				name: 'Pumpkinman Nevada Triathlon'
+			},
+			{
+				name: 'Lake Havasu Arizona Triathlon'
+			},
+			{
+				name: 'USATriathlon Collegiate Nationals Florida Triathlon'
+			},
+			{
+				name: 'Colorado Marathon'
+			},
+			{
+				name: '3x Endure24 Reading'
+			},
+			{
+				name: '2x Reading Half Marathon'
+			}
+		]
+	},
+	{
+		title: 'College radio',
+		status: 'KCSU Fort Collins',
+		description:
+			'I trained and volunteered at the student radio station in Colorado, and read ads on air for its DJ-a-thon fundraiser.',
+		sleeve: 'mast',
+		byline: 'KCSU Fort Collins',
+		colour: '#8d3f2d',
+		ink: '#f3e3cf',
+		tracksHeading: 'Tracklist',
+		tracks: [
+			{
+				name: 'Trained at the station'
+			},
+			{
+				name: 'Read ads on air'
+			},
+			{
+				name: 'Helped raise donations'
+			}
+		]
+	}
 ];

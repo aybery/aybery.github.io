@@ -47,14 +47,6 @@
 		display: grid;
 		grid-template-columns: 1fr 1.15fr;
 		gap: 22px 8%;
-		animation: arrive var(--notes-duration) var(--open-easing);
-	}
-
-	@keyframes arrive {
-		from {
-			opacity: 0;
-			translate: 0 8px;
-		}
 	}
 
 	h3 {

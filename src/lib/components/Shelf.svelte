@@ -14,7 +14,6 @@
 
 	// The shelf remembers one number. The open CD and its notes follow from it.
 	let openIndex = $state(0);
-	let openCd = $derived(cds[openIndex]);
 
 	// Becomes true the first time the shelf is on screen, which starts the hop.
 	let seen = $state(false);
@@ -59,10 +58,12 @@
 	</div>
 
 	<div class="notes column" id="{id}-notes" aria-live="polite">
-		<!-- #key rebuilds the notes when the CD changes, which replays their animation. -->
-		{#key openCd}
-			<LinerNotes cd={openCd} />
-		{/key}
+		<!-- All the notes share one spot, so it is always tall enough and the page never jumps. -->
+		{#each cds as cd, i (cd.title)}
+			<div class={['page', { showing: i === openIndex }]}>
+				<LinerNotes {cd} />
+			</div>
+		{/each}
 	</div>
 </section>
 
@@ -103,8 +104,8 @@
 		padding: 0 8px;
 		overflow: hidden;
 		/* One flat colour. There is no back, so the cloth shows through. */
-		border: 5px solid var(--shelf);
-		border-bottom-width: 12px;
+		border: 5px solid var(--wall);
+		border-bottom: 12px solid var(--shelf);
 	}
 
 	/* Each CD hops in turn, to show they can be pressed. */
@@ -130,14 +131,27 @@
 	}
 
 	.notes {
-		min-height: 400px;
+		display: grid;
 		padding-top: 34px;
 		padding-bottom: 74px;
 	}
 
-	/* The music notes are shorter, so they need less room kept for them. */
-	section:has(.crowded) .notes {
-		min-height: 304px;
+	.page {
+		grid-area: 1 / 1;
+		/* Also hides it from screen readers and the Tab key. */
+		visibility: hidden;
+	}
+
+	.showing {
+		visibility: visible;
+		animation: arrive var(--notes-duration) var(--open-easing);
+	}
+
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			translate: 0 8px;
+		}
 	}
 
 	@media (max-width: 700px) {

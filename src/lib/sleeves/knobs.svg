@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 226" fill="currentColor">
+	<g transform="translate(46 48) rotate(-110)">
+	<circle r="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+	<path d="M0 -8V-22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" />
+	</g>
+	<g transform="translate(113 48) rotate(20)">
+	<circle r="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+	<path d="M0 -8V-22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" />
+	</g>
+	<g transform="translate(180 48) rotate(75)">
+	<circle r="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+	<path d="M0 -8V-22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" />
+	</g>
+	<g transform="translate(46 116) rotate(130)">
+	<circle r="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+	<path d="M0 -8V-22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" />
+	</g>
+	<g transform="translate(113 116) rotate(-40)">
+	<circle r="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+	<path d="M0 -8V-22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" />
+	</g>
+	<g transform="translate(180 116) rotate(-75)">
+	<circle r="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+	<path d="M0 -8V-22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" />
+	</g>
+</svg>
