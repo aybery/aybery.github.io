@@ -1,22 +1,104 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-    @apply bg-gray-900 text-gray-300;
+	/* Colours */
+	--wall: #1f2c26;
+	--ink: #ece8dd;
+	--soft: #c9cec2;
+	--brass: #e0bb7a;
+	--shelf: #d3a25c; /* a deeper brass, because big shapes look paler than text */
+	--line: #ffffff38;
+
+	/* Gingham: two sets of see-through stripes crossing */
+	--cloth: #3a4f45;
+	--stripe: #1f2c2680;
+	--check: 30px;
+	--two-checks: calc(var(--check) * 2);
+	--stripes-down: linear-gradient(90deg, var(--stripe) 50%, transparent 0);
+	--stripes-across: linear-gradient(var(--stripe) 50%, transparent 0);
+
+	/* How the CDs feel. Tinker with these! */
+	--open-duration: 0.55s;
+	--open-easing: cubic-bezier(0.3, 0.7, 0.2, 1);
+	--notes-duration: 0.55s;
+
+	--peek: 84px; /* how much of the disc shows beside its sleeve */
+	--nudge: 12px; /* how much further it slides out when you point at it */
+	--slide-duration: 0.9s;
+	--slide-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--entry-turns: 2; /* how many times it turns on the way out */
+	--spin-duration: 2.2s;
+	--spin-easing: cubic-bezier(0.12, 0.7, 0.2, 1);
+
+	--hover-lift: 12px;
+	--hover-duration: 0.25s;
+	--hover-easing: cubic-bezier(0.3, 1.8, 0.5, 1); /* goes slightly too far, then settles */
+
+	--hop-height: 18px; /* the wave when a shelf first appears */
+	--hop-duration: 0.7s;
+	--hop-delay: 0.3s;
+	--hop-gap: 0.09s; /* wait between one CD and the next */
+
+	background:
+		var(--stripes-down) 50% 0 / var(--two-checks) 100%,
+		var(--stripes-across) 0 0 / 100% var(--two-checks),
+		var(--cloth);
+	color: var(--ink);
+	font-family: 'Archivo Variable', sans-serif;
+	font-size: 17px;
+	line-height: 1.5;
 }
 
-p {
-    @apply text-lg;
-    text-align: left;
-    padding-bottom: 1rem;
+@media (max-width: 700px) {
+	:root {
+		--check: 22px;
+		--peek: 48px;
+		--nudge: 6px;
+	}
+}
+
+/* For people who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--open-duration: 0s;
+		--slide-duration: 0s;
+		--hop-duration: 0s;
+		--spin-duration: 0s;
+		--notes-duration: 0s;
+		--hover-duration: 0s;
+	}
+}
+
+/* A solid strip of the panel, with its content kept to a readable width */
+.column {
+	padding-inline: max(3.5%, (100% - 940px) / 2);
+	background: var(--wall);
 }
 
 h1 {
-    @apply text-4xl font-bold;
-    margin-bottom: 0.5rem;
+	font-size: 40px;
+	font-weight: 750;
 }
 
 h2 {
-    @apply text-3xl font-bold;
-    margin-bottom: 1rem;
+	font-size: 26px;
+	font-weight: 680;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
 }
 
+a {
+	font-weight: 600;
+	text-decoration: underline 2px var(--brass);
+	text-underline-offset: 6px;
+}
+
+a:hover {
+	color: var(--brass);
+}
+
+:focus-visible {
+	outline: 2px solid var(--brass);
+	outline-offset: 4px;
+}

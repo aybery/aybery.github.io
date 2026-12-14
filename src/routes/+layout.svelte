@@ -1,21 +1,103 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import { resolve } from '$app/paths';
 
 	let { children } = $props();
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /><title>Louis Abery Portfolio</title></svelte:head>
 
-<nav class="p-6 flex gap-6 items-center justify-center border-b border-gray-300 sticky top-0 z-50 bg-gray-950 font-bold text-2xl">
-    <a href={resolve('/')} class="hover:text-blue-500 ease-in-out duration-300">Home</a>
-    <a href={resolve('/#projects')} class="hover:text-blue-500 ease-in-out duration-300">Projects</a>
-    <a href={resolve('/#contact')} class="hover:text-blue-500 ease-in-out duration-300">Contact</a>
-</nav>
+<div class="sheet">
+	{@render children()}
 
-{@render children()}
+	<footer class="column">
+		<hr />
+		<div class="buttons">
+			<a href="https://www.linkedin.com/in/louisabery/">
+				<svg viewBox="0 0 16 16" aria-hidden="true">
+					<path
+						d="M0 1.15C0 .51.53 0 1.18 0h13.64C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.4 3.22 2.4 3.93c0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.86 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19h.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.38z"
+					/>
+				</svg>
+				LinkedIn
+			</a>
+			<a href="https://github.com/aybery">
+				<svg viewBox="0 0 16 16" aria-hidden="true">
+					<path
+						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+					/>
+				</svg>
+				GitHub
+			</a>
+		</div>
+		<p>&copy; 2026 Louis Abery</p>
+	</footer>
+</div>
 
-<footer class="flex items-center justify-center p-4">
-    <p>&copy; 2026 Louis Abery.</p>
-</footer>
+<style>
+	/*
+		The panel down the middle. It has no colour of its own: each part inside paints
+		itself with .column, which lets the shelves leave a gap for the gingham.
+	*/
+	.sheet {
+		width: min(1100px, 100% - 40px);
+		margin-inline: auto;
+		box-shadow: 0 0 34px #0008;
+	}
+
+	footer {
+		padding-bottom: 38px;
+		text-align: center;
+	}
+
+	hr {
+		margin-bottom: 34px;
+		border-color: var(--line);
+	}
+
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+	}
+
+	.buttons a {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 46px;
+		padding: 0 20px;
+		border: 1px solid #6b8a7a;
+		border-radius: 4px;
+		font-size: 16px;
+		text-decoration: none;
+		transition:
+			background 0.2s,
+			color 0.2s;
+	}
+
+	.buttons a:hover {
+		border-color: var(--ink);
+		background: var(--ink);
+		color: var(--wall);
+	}
+
+	svg {
+		width: 18px;
+		height: 18px;
+		fill: currentColor;
+	}
+
+	p {
+		margin-top: 22px;
+		color: var(--soft);
+		font-size: 14px;
+	}
+
+	@media (max-width: 700px) {
+		.sheet {
+			width: calc(100% - 20px);
+		}
+	}
+</style>
