@@ -219,6 +219,26 @@ export const offTheClock: CdInfo[] = [
 		]
 	},
 	{
+		title: 'Electronics',
+		status: 'Tinkering and repairs',
+		description:
+			'Electronics projects and repairs. I built a small synthesiser, and repaired a few devices.',
+		sleeve: 'groove',
+		byline: 'Tinkering and repairs',
+		colour: '#8d4e7a',
+		ink: '#efe4d8',
+		tracksHeading: 'Tracklist',
+		tracks: [
+			{
+				name: 'Built a small synthesiser'
+			},
+			{
+				name: 'Repaired a few devices'
+			}
+		],
+		builtWith: 'Raspberry Pi Pico, Arduino, microcontrollers, digital circuits'
+	},
+	{
 		title: 'Remixes',
 		status: 'Nothing finished yet',
 		description:

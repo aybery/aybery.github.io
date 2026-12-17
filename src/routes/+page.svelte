@@ -16,7 +16,7 @@
 				Currently based near London.
 			</p>
 			<nav>
-				<a href="https://github.com/aybery">GitHub&#8599</a>
+				<a href="https://github.com/aybery">GitHub&#8599&#xFE0E</a>
 				<a href="#projects">Projects</a>
 				<a href="#experience">Experience</a>
 				<a href="#contact">Contact</a>
