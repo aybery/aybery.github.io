@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CopyEmail from '$lib/components/CopyEmail.svelte';
+	import Divider from '$lib/components/Divider.svelte';
 	import Experience from '$lib/components/Experience.svelte';
 	import Shelf from '$lib/components/Shelf.svelte';
 	import { offTheClock, projects } from '$lib/shelves';
@@ -12,16 +13,18 @@
 			<p>I write software and make music.</p>
 			<p class="looking">
 				Computer Science and Music Production graduate, looking for a graduate or junior role.
-				Currently based near London. Available now.
+				Currently based near London.
 			</p>
 			<nav>
+				<a href="https://github.com/aybery">GitHub&#8599</a>
 				<a href="#projects">Projects</a>
 				<a href="#experience">Experience</a>
-				<a href="https://github.com/aybery">GitHub</a>
 				<a href="#contact">Contact</a>
 			</nav>
 		</div>
 	</header>
+
+	<Divider />
 
 	<Shelf
 		id="projects"
@@ -30,7 +33,11 @@
 		cds={projects}
 	/>
 
+	<Divider />
+
 	<Experience />
+
+	<Divider />
 
 	<Shelf
 		id="off-the-clock"
@@ -41,7 +48,11 @@
 
 	<section id="contact" class="column">
 		<h2>Say hello</h2>
-		<p>About a job, a project or a CD I should own. Email me or connect on Linkedin.</p>
+		<p>
+			About a job, a project or a CD I should own. Email me or connect on <a
+				href="https://www.linkedin.com/in/louisabery/">Linkedin</a
+			>.
+		</p>
 		<CopyEmail email="louis@abery.com" />
 	</section>
 </main>

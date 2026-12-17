@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { experience } from '$lib/experience';
+	import { experience, skills } from '$lib/experience';
 </script>
 
 <section id="experience" class="column">
@@ -21,11 +21,17 @@
 			</ul>
 		</div>
 	{/each}
+
+	<p class="skills"><strong>Skills:</strong> {skills.join(', ')}</p>
 </section>
 
 <style>
 	section {
 		padding-bottom: 50px;
+	}
+
+	.skills strong {
+		font-weight: 640;
 	}
 
 	h2 {

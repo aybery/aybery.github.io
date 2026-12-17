@@ -1,7 +1,7 @@
 <script lang="ts">
 	let { email }: { email: string } = $props();
 
-	let message = $state('');
+	let message = $state('Copy address');
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	// Copying can be refused by the browser, so it is wrapped in try/catch.
@@ -9,20 +9,26 @@
 	async function copy() {
 		try {
 			await navigator.clipboard.writeText(email);
-			message = 'Copied';
+			message = 'Copied!';
 		} catch {
 			message = 'Select the address to copy it';
 		}
 		clearTimeout(timer);
-		timer = setTimeout(() => (message = ''), 2500);
+		timer = setTimeout(() => (message = 'Copy address'), 2500);
 	}
 </script>
 
 <div class="email">
 	<a href="mailto:{email}">{email}</a>
-	<button type="button" onclick={copy}>Copy address</button>
-	<!-- Screen readers read this out when it changes. -->
-	<span role="status">{message}</span>
+	<!--
+		Both labels sit in the same grid cell. The hidden "Copy address" holds the button
+		at its full width, so it doesn't shrink when the shorter "Copied!" shows.
+	-->
+	<button type="button" onclick={copy}>
+		<span class="sizer" aria-hidden="true">Copy address</span>
+		<!-- aria-live makes screen readers read the new label out when it changes. -->
+		<span aria-live="polite">{message}</span>
+	</button>
 </div>
 
 <style>
@@ -38,6 +44,9 @@
 	}
 
 	button {
+		display: inline-grid;
+		justify-items: center;
+		align-items: center;
 		min-height: 46px;
 		padding: 0 20px;
 		border: 1px solid #6b8a7a;
@@ -57,7 +66,10 @@
 	}
 
 	span {
-		color: var(--brass);
-		font-weight: 600;
+		grid-area: 1 / 1;
+	}
+
+	.sizer {
+		visibility: hidden;
 	}
 </style>

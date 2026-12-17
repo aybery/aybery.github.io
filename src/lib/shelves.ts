@@ -188,6 +188,37 @@ export const projects: CdInfo[] = [
 
 export const offTheClock: CdInfo[] = [
 	{
+		title: 'Triathlon',
+		status: 'Swim, bike, run',
+		description:
+			'I raced triathlons across the USA during my year abroad, and I run long distances too.',
+		sleeve: 'pace',
+		byline: 'Swim, bike, run',
+		colour: '#3d5a63',
+		ink: '#e9e6dc',
+		tracksHeading: 'Finish lines',
+		tracks: [
+			{
+				name: 'Pumpkinman Nevada Triathlon'
+			},
+			{
+				name: 'Lake Havasu Arizona Triathlon'
+			},
+			{
+				name: 'USATriathlon Collegiate Nationals Florida Triathlon'
+			},
+			{
+				name: 'Colorado Marathon'
+			},
+			{
+				name: '3x Endure24 Reading'
+			},
+			{
+				name: '2x Reading Half Marathon'
+			}
+		]
+	},
+	{
 		title: 'Remixes',
 		status: 'Nothing finished yet',
 		description:
@@ -225,37 +256,6 @@ export const offTheClock: CdInfo[] = [
 		]
 	},
 	{
-		title: 'Triathlon',
-		status: 'Swim, bike, run',
-		description:
-			'I raced triathlons across the USA during my year abroad, and I run long distances too.',
-		sleeve: 'pace',
-		byline: 'Swim, bike, run',
-		colour: '#3d5a63',
-		ink: '#e9e6dc',
-		tracksHeading: 'Finish lines',
-		tracks: [
-			{
-				name: 'Pumpkinman Nevada Triathlon'
-			},
-			{
-				name: 'Lake Havasu Arizona Triathlon'
-			},
-			{
-				name: 'USATriathlon Collegiate Nationals Florida Triathlon'
-			},
-			{
-				name: 'Colorado Marathon'
-			},
-			{
-				name: '3x Endure24 Reading'
-			},
-			{
-				name: '2x Reading Half Marathon'
-			}
-		]
-	},
-	{
 		title: 'College radio',
 		status: 'KCSU Fort Collins',
 		description:
@@ -274,6 +274,25 @@ export const offTheClock: CdInfo[] = [
 			},
 			{
 				name: 'Helped raise donations'
+			}
+		]
+	},
+	{
+		title: 'Volunteering',
+		status: 'Helping out',
+		description:
+			'Volunteering at Keele University and in the local community, including helping with the university’s open days.',
+		sleeve: 'spines',
+		byline: 'Helping out',
+		colour: '#4f6b52',
+		ink: '#f0ead9',
+		tracksHeading: 'Tracklist',
+		tracks: [
+			{
+				name: 'Helped with the university’s open days'
+			},
+			{
+				name: 'Volunteered at the university and in the local community'
 			}
 		]
 	}

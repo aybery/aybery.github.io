@@ -53,18 +53,32 @@ export const experience: Group[] = [
 		]
 	},
 	{
-		heading: 'Volunteering',
+		heading: 'Certifications',
 		rows: [
 			{
-				what: 'Triathlon race days and a cat rescue',
-				where: 'Fort Collins, Colorado',
-				when: '2024 – 2025'
-			},
-			{
-				what: 'Young leader',
-				where: 'Scout Association. Camps, risk assessments and fundraising with a Beaver group.',
-				when: '2018 – 2024'
+				what: 'Google European University Challenge',
+				where: 'Google Cloud Platform',
+				when: 'June 2026'
 			}
 		]
 	}
+];
+
+// Shown as one line under the Experience section.
+export const skills = [
+	'Java',
+	'Python',
+	'TypeScript',
+	'JavaScript',
+	'SQL',
+	'SvelteKit',
+	'Next.js',
+	'Nuxt',
+	'Flask',
+	'Docker',
+	'GitHub Actions',
+	'Google Cloud Run',
+	'Git',
+	'Agile and Scrum',
+	'C++ (learning)'
 ];
